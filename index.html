@@ -84,6 +84,7 @@ h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; letter-spacing: -0.02
 /* project cards */
 .project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: center;
   background: var(--surface-1); border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-bottom: 24px; box-shadow: var(--shadow); }
+.project.solo { grid-template-columns: minmax(0, 1fr); }
 .project h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.15; letter-spacing: -0.01em; margin: 6px 0 14px; }
 .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
   border: 1px solid var(--border); color: var(--text-secondary); }
@@ -160,7 +161,7 @@ footer .links { display: flex; gap: 8px; }
       <a class="icon-btn" href="https://www.linkedin.com/in/janpaulreckling/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg>
         <span class="label">LinkedIn</span></a>
-      <a class="icon-btn" href="mailto:recklingjan@gmail.com" aria-label="Email recklingjan@gmail.com">
+      <a class="icon-btn" href="mailto:hh64yn6pf2@privaterelay.appleid.com" aria-label="Email hh64yn6pf2@privaterelay.appleid.com">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
         <span class="label">Email</span></a>
       <a class="icon-btn" href="https://github.com/janpaulreckling" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
@@ -190,6 +191,29 @@ footer .links { display: flex; gap: 8px; }
   </div>
 
   <main id="projects">
+    <p class="section-title">AI automation</p>
+    <article class="project solo" aria-labelledby="p0">
+      <div>
+        <span class="tag"><span class="dot"></span>Repo</span>
+        <h2 id="p0">Invoices to ERP records, with rules that catch the exceptions</h2>
+        <div class="ba">
+          <div><b>Before</b>Someone re-keys every vendor invoice, looks up the purchase order and goods receipt, and checks the math by hand.</div>
+          <div class="after"><b>After</b>A Gemini extraction step turns each invoice into structured fields. Deterministic 3-way matching approves clean invoices and routes the rest to review with a root-cause code.</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="v">10 of 10</div><div class="l">invoices extracted in a live Gemini run</div></div>
+          <div class="stat"><div class="v">7 of 10</div><div class="l">routed to review with a root-cause code</div></div>
+          <div class="stat"><div class="v">110</div><div class="l">offline tests in CI</div></div>
+        </div>
+        <p class="note">One live run on 10 sample invoices, not a benchmark. The LLM only transcribes fields; tolerances and matching are rules. Synthetic data.</p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/janpaulreckling/ai-intake-automation">How it's built (GitHub)</a>
+        </div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Gemini API</span><span class="chip">Pydantic</span><span class="chip">pytest</span><span class="chip">CI</span></div>
+      </div>
+    </article>
+
+    <p class="section-title">Business systems and finance</p>
     <article class="project" aria-labelledby="p1">
       <div>
         <span class="tag"><span class="dot"></span>Live</span>
@@ -240,7 +264,30 @@ footer .links { display: flex; gap: 8px; }
       </a>
     </article>
 
-    <p class="section-title">Beyond Northwind: product decisions</p>
+    <article class="project solo" aria-labelledby="p4">
+      <div>
+        <span class="tag"><span class="dot"></span>Live</span>
+        <h2 id="p4">A 15% discount that was really 36.25%, caught before signature</h2>
+        <div class="ba">
+          <div><b>Before</b>The headline discount hides the free months, and the deal is approved on the number that looks small.</div>
+          <div class="after"><b>After</b>Deal economics are recomputed deterministically, and each deal routes to the right approval tier with an audit trail.</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="v">36.25%</div><div class="l">effective discount behind a 15% headline</div></div>
+          <div class="stat"><div class="v">262</div><div class="l">tests passing</div></div>
+          <div class="stat"><div class="v">Rules</div><div class="l">no self-approval; re-approval when a deal or policy changes</div></div>
+        </div>
+        <p class="note">Synthetic data. Deal math and routing are deterministic. A Gemini extraction run on signature-deal terms did not yet pass all checks, so no live-LLM result is claimed here.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://janpaulreckling.github.io/dealdesk-ai-workbench/">Live demo</a>
+          <a class="btn" href="https://janpaulreckling-dealdesk-ai-workbench-app-ybhmeu.streamlit.app/">Streamlit app</a>
+          <a class="btn" href="https://github.com/janpaulreckling/dealdesk-ai-workbench">How it's built (GitHub)</a>
+        </div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">Streamlit</span><span class="chip">Audit trail</span></div>
+      </div>
+    </article>
+
+    <p class="section-title">Product analytics and dashboards</p>
     <article class="project" aria-labelledby="p3">
       <div>
         <span class="tag"><span class="dot"></span>Live</span>
@@ -266,6 +313,26 @@ footer .links { display: flex; gap: 8px; }
         <img src="img/flowpilot-decision-center.png" width="1280" height="820" alt="FlowPilot Decision Center: open incidents ordered by strength, the iOS 4.12 activation drop first, with a guided start" loading="lazy">
       </a>
     </article>
+    <article class="project solo" aria-labelledby="p5">
+      <div>
+        <span class="tag"><span class="dot"></span>Repo</span>
+        <h2 id="p5">From a CSV export to a Tableau workbook, checked before handoff</h2>
+        <div class="ba">
+          <div><b>Before</b>Each monthly export means the same manual Tableau work: sheets, KPI cards, filters and layout checks.</div>
+          <div class="after"><b>After</b>A CSV and a plain-language brief produce a workbook from one of 8 curated templates. The headline figure is reconciled to a control total, and the .twb structure is validated.</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="v">8</div><div class="l">curated dashboard templates</div></div>
+          <div class="stat"><div class="v">1</div><div class="l">headline figure reconciled per template</div></div>
+          <div class="stat"><div class="v">.twb</div><div class="l">workbook structure validated before handoff</div></div>
+        </div>
+        <p class="note">A passing check does not prove a dashboard is useful; the methodology and limits are documented in the repo.</p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/janpaulreckling/tableau-design-builder">How it's built (GitHub)</a>
+        </div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Tableau</span><span class="chip">CSV</span><span class="chip">Validation</span></div>
+      </div>
+    </article>
   </main>
 
   <section aria-labelledby="about" class="about">
@@ -276,7 +343,7 @@ footer .links { display: flex; gap: 8px; }
     <dl class="facts">
       <div><dt>Education</dt><dd>M.S. Information Systems, Data Analytics (STEM), Baruch College, CUNY · expected May 2027<br>B.A. International Business Management, Hochschule Fresenius</dd></div>
       <div><dt>Experience</dt><dd>Business Development &amp; Analytics, Flatpay (payments) · Business Systems intern, Gistable · Consulting intern, German American Chamber of Commerce, New York · Accounting &amp; Controlling intern, DHL</dd></div>
-      <div><dt>Location</dt><dd>Brooklyn, New York · available full-time from June 2027</dd></div>
+      <div><dt>Location</dt><dd>Brooklyn, New York · Spring 2027 internships in NYC (20 hrs/week, from Jan/Feb 2027; CPT pending school confirmation) · full-time from May/June 2027 (OPT, pending)</dd></div>
       <div><dt>Languages</dt><dd>English (fluent), German (native)</dd></div>
     </dl>
   </section>
@@ -287,6 +354,7 @@ footer .links { display: flex; gap: 8px; }
     <div class="skill"><h3>Business Analyst</h3><p>The business rules: who wins after an order is confirmed, amounts must match, no silent currency conversion.</p></div>
     <div class="skill"><h3>Business Systems Analyst</h3><p>Salesforce to ERP sync with retries, a review queue for problem records and a CRM vs. ERP reconciliation.</p></div>
     <div class="skill"><h3>Product / Growth Analyst</h3><p>FlowPilot: metric definitions, anomaly detection, experiment verdicts with guardrails, and evidence for every claim.</p></div>
+    <div class="skill"><h3>AI Product Operator / AI Automation</h3><p>AI Intake: LLM extraction with rule-based matching and root-cause routing. DealDesk: deterministic guardrails and approval gates.</p></div>
     <div class="skill"><h3>Analytics Engineer</h3><p>SQL models in staging and marts layers, dbt with tests, and checks that tie out to the cent.</p></div>
   </section>
 
@@ -294,7 +362,7 @@ footer .links { display: flex; gap: 8px; }
     <span>Northwind Outfitters is fictional. The systems are real demo instances and the code is open source. FlowPilot runs on synthetic data.</span>
     <span class="links">
       <a class="icon-btn" href="https://www.linkedin.com/in/janpaulreckling/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a class="icon-btn" href="mailto:recklingjan@gmail.com">recklingjan@gmail.com</a>
+      <a class="icon-btn" href="mailto:hh64yn6pf2@privaterelay.appleid.com">hh64yn6pf2@privaterelay.appleid.com</a>
       <a class="icon-btn" href="https://github.com/janpaulreckling" target="_blank" rel="noopener noreferrer">GitHub</a>
     </span>
   </footer>
