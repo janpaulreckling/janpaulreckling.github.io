@@ -213,6 +213,27 @@ footer .links { display: flex; gap: 8px; }
       </div>
     </article>
 
+    <article class="project solo" aria-labelledby="p0b">
+      <div>
+        <span class="tag"><span class="dot"></span>Repo</span>
+        <h2 id="p0b">Is the AI-drafted client report actually right?</h2>
+        <div class="ba">
+          <div><b>Before</b>An AI agent drafts the weekly client report, and someone checks each number against the raw platform exports by hand.</div>
+          <div class="after"><b>After</b>Deterministic code recomputes every metric and checks each claim in the draft. Contradictions and unverifiable claims are flagged, and the corrected draft stays locked behind a human approval banner.</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="v">6 of 6</div><div class="l">planted errors caught in a live Gemini run</div></div>
+          <div class="stat"><div class="v">0</div><div class="l">false positives on valid claims</div></div>
+          <div class="stat"><div class="v">77</div><div class="l">offline tests in CI</div></div>
+        </div>
+        <p class="note">One live run on three synthetic client reports, not a benchmark. The LLM only extracts claims; the numbers come from code. Fictional agency, synthetic data.</p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/janpaulreckling/strata-report-qa">How it's built (GitHub)</a>
+        </div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Gemini API</span><span class="chip">pandas</span><span class="chip">Streamlit</span><span class="chip">pytest</span><span class="chip">CI</span></div>
+      </div>
+    </article>
+
     <p class="section-title">Business systems and finance</p>
     <article class="project" aria-labelledby="p1">
       <div>
