@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>strata-report-qa · Executive Summary · Jan Paul Reckling</title>
+<style>
+  :root { --bg:#ffffff; --card:#f6f8fa; --line:#d0d7de; --txt:#1f2328; --muted:#59636e;
+          --ok:#1a7f37; --bad:#cf222e; --rev:#9a6700; --acc:#0969da; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:19px; margin:36px 0 12px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  h3 { font-size:13px; margin:0 0 8px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  .muted { color:var(--muted); }
+  .pill { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; border:1px solid var(--line); color:var(--muted); margin:0 6px 6px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:16px 0; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .kpi .v { font-size:28px; font-weight:700; margin-top:4px; }
+  .kpi .s { font-size:12px; color:var(--muted); margin-top:4px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin:12px 0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; background:#fff; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; background:var(--card); }
+  .tag { display:inline-block; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .SUPPORTED { background:#dafbe1; color:var(--ok); }
+  .CONTRADICTED { background:#ffebe9; color:var(--bad); }
+  .NEEDS_HUMAN_REVIEW { background:#fff8c5; color:var(--rev); }
+  .ERROR { background:#ffebe9; color:var(--bad); }
+  .WARNING { background:#fff8c5; color:var(--rev); }
+  .code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; color:var(--acc); }
+  .note { font-size:13px; color:var(--muted); }
+  a { color:var(--acc); }
+  .stamp { font-size:12px; color:var(--muted); }
+  .back { font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="back"><a href="../">← Jan Paul Reckling</a> · <a href="https://github.com/janpaulreckling/strata-report-qa">Code on GitHub</a></div>
+  <div class="stamp" style="margin-top:14px">As of 11 Dec 2026 · Synthetic data (fictional agency Arbor Growth, AI platform Strata AI)</div>
+  <h1>Campaign Report QA · Executive Summary</h1>
+  <p class="muted">Checks the client reports drafted by AI (Prism). Every number is recomputed deterministically from the platform exports. The LLM only extracts claims from the text; all decisions are made in Python.</p>
+  <span class="pill">STATUS: DRAFT — REQUIRES HUMAN APPROVAL</span>
+  <span class="pill">client_ready = false</span>
+</header>
+
+<h2>Summary</h2>
+<div class="card">
+  <p><b>Result:</b> The tool catches all six planted errors in the three test reports, with no false alarms on the ten correct claims. This holds for the offline run and for the live run against the Gemini API on 11 Dec 2026.</p>
+  <p><b>Why it matters:</b> An AI draft can sound plausible and still contain wrong directions, periods or attributions. The check does not replace a human. It shows which claim needs review and blocks approval until someone signs off.</p>
+  <p><b>What is not claimed:</b> These are three synthetic clients and single live runs. The rule-based parser only covers the documented draft conventions. Currency conversion is missing. Model output can vary between runs.</p>
+</div>
+
+<h2>Key Figures</h2>
+<div class="grid">
+  <div class="kpi"><h3>Planted errors caught</h3><div class="v">6 / 6</div><div class="s">0 false negatives</div></div>
+  <div class="kpi"><h3>Valid claims passed</h3><div class="v">10 / 10</div><div class="s">0 false positives</div></div>
+  <div class="kpi"><h3>Offline tests (CI)</h3><div class="v">77</div><div class="s">all passing · Ruff clean</div></div>
+  <div class="kpi"><h3>Live Gemini tests</h3><div class="v">3 / 3</div><div class="s">gemini-3.5-flash-lite</div></div>
+</div>
+
+<h2>Per Client: Offline vs. Live</h2>
+<div class="card">
+<table>
+  <thead><tr><th>Client</th><th>Supported</th><th>Contradicted</th><th>Needs review</th><th>Integrity (errors / warnings)</th><th>Offline = live?</th></tr></thead>
+  <tbody>
+    <tr><td><b>VoltGear</b><br><span class="note">E-commerce</span></td><td>4</td><td>1</td><td>1</td><td>1 / 1</td><td>✅ identical</td></tr>
+    <tr><td><b>PanelVerse</b><br><span class="note">Subscription</span></td><td>3</td><td>1</td><td>1</td><td>3 / 0</td><td>✅ identical</td></tr>
+    <tr><td><b>Kestrel Cloud</b><br><span class="note">B2B SaaS, clean case</span></td><td>3</td><td>1</td><td>1</td><td>0 / 0</td><td>✅ identical</td></tr>
+  </tbody>
+</table>
+<p class="note">Live run: extractor <span class="code">gemini:gemini-3.5-flash-lite</span>. Gemini occasionally extracts with list markers ("- ") or without thousands separators. The verdict stays the same.</p>
+</div>
+
+<h2>Claim Findings</h2>
+<div class="card">
+  <h3>VoltGear</h3>
+  <table>
+    <thead><tr><th>Line</th><th>Verdict</th><th>Reason</th><th>Claim</th></tr></thead>
+    <tbody>
+      <tr><td>8</td><td><span class="tag SUPPORTED">SUPPORTED</span></td><td></td><td>Total spend across all channels was $6,893.45 last week.</td></tr>
+      <tr><td>9</td><td><span class="tag SUPPORTED">SUPPORTED</span></td><td></td><td>Meta Ads spend was $2,091.71 this week.</td></tr>
+      <tr><td>10</td><td><span class="tag SUPPORTED">SUPPORTED</span></td><td></td><td>Google Ads CPC was $0.28 this week.</td></tr>
+      <tr><td>11</td><td><span class="tag SUPPORTED">SUPPORTED</span></td><td></td><td>Google Ads spend rose 6.90% week over week.</td></tr>
+      <tr><td>12</td><td><span class="tag CONTRADICTED">CONTRADICTED</span></td><td class="code">VALUE_MISMATCH</td><td>Google Ads ROAS was 10.40x this week.</td></tr>
+      <tr><td>13</td><td><span class="tag NEEDS_HUMAN_REVIEW">NEEDS HUMAN REVIEW</span></td><td class="code">ATTRIBUTION_DOUBLE_COUNTING</td><td>Across Meta Ads and Google Ads we delivered 794 unique total purchases this week.</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:20px">PanelVerse</h3>
+  <table>
+    <thead><tr><th>Line</th><th>Verdict</th><th>Reason</th><th>Claim</th></tr></thead>
+    <tbody>
+      <tr><td>8</td><td><span class="tag SUPPORTED">SUPPORTED</span></td><td></td><td>Paid search spend totaled $2,690.54 this week.</td></tr>
+      <tr><td>9</td><td><span class="tag SUPPORTED">SUPPORTED</span></td><td></td><td>Paid search CPC was $0.57 this week.</td></tr>
+      <tr><td>10</td><td><span class="tag SUPPORTED">SUPPORTED</span></td><td></td><td>Paid social CTR was 0.92% this week.</td></tr>
+      <tr><td>11</td><td><span class="tag CONTRADICTED">CONTRADICTED</span></td><td class="code">DIRECTION_MISMATCH</td><td>Blended CPA dropped by 20% week over week.</td></tr>
+      <tr><td>12</td><td><span class="tag NEEDS_HUMAN_REVIEW">NEEDS HUMAN REVIEW</span></td><td class="code">PERIOD_MISMATCH</td><td>Paid social spend rose 148.73% week over week.</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:20px">Kestrel Cloud</h3>
+  <table>
+    <thead><tr><th>Line</th><th>Verdict</th><th>Reason</th><th>Claim</th></tr></thead>
+    <tbody>
+      <tr><td>8</td><td><span class="tag SUPPORTED">SUPPORTED</span></td><td></td><td>LinkedIn Ads spend was $4,927.31 this week.</td></tr>
+      <tr><td>9</td><td><span class="tag SUPPORTED">SUPPORTED</span></td><td></td><td>Google Search CPC was $0.33 this week.</td></tr>
+      <tr><td>10</td><td><span class="tag SUPPORTED">SUPPORTED</span></td><td></td><td>Google Search pipeline totaled $34,983.99 this week.</td></tr>
+      <tr><td>11</td><td><span class="tag CONTRADICTED">CONTRADICTED</span></td><td class="code">DIRECTION_MISMATCH</td><td>Blended CAC decreased by 18% week over week.</td></tr>
+      <tr><td>12</td><td><span class="tag NEEDS_HUMAN_REVIEW">NEEDS HUMAN REVIEW</span></td><td class="code">UNSUPPORTED_EVIDENCE</td><td>Organic webinar pipeline up 35% week over week.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Data Integrity</h2>
+<div class="card">
+  <table>
+    <thead><tr><th>Client</th><th>Severity</th><th>Code</th><th>Finding</th></tr></thead>
+    <tbody>
+      <tr><td>VoltGear</td><td><span class="tag ERROR">ERROR</span></td><td class="code">MISSING_DATE</td><td>amazon_retail has 6 of 7 days in the current window; 2026-12-03 is missing.</td></tr>
+      <tr><td>VoltGear</td><td><span class="tag WARNING">WARNING</span></td><td class="code">DUPLICATE_EXACT</td><td>Exact duplicate for meta_ads / M-PROSP-01 on 2026-12-03, removed before metrics.</td></tr>
+      <tr><td>PanelVerse</td><td><span class="tag ERROR">ERROR</span></td><td class="code">MISSING_DATE</td><td>paid_search has 3 of 7 days in the prior window.</td></tr>
+      <tr><td>PanelVerse</td><td><span class="tag ERROR">ERROR</span></td><td class="code">MISSING_DATE</td><td>paid_social has 3 of 7 days in the prior window.</td></tr>
+      <tr><td>PanelVerse</td><td><span class="tag ERROR">ERROR</span></td><td class="code">PERIOD_MISMATCH</td><td>Current period has 7 days, prior period only 3. The week-over-week comparison is not valid.</td></tr>
+      <tr><td>Kestrel</td><td colspan="3" class="muted">No findings (clean dataset).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Live Demo</h2>
+<div class="card">
+  <p>The Streamlit app runs locally. It shows key figures, claims, integrity checks, evidence and the corrected draft behind a human approval gate. There is no public hosted demo yet.</p>
+  <ul>
+    <li><b>Code:</b> <a href="https://github.com/janpaulreckling/strata-report-qa">github.com/janpaulreckling/strata-report-qa</a></li>
+  </ul>
+</div>
+
+<h2>Limits</h2>
+<div class="card">
+  <ul>
+    <li>The offline parser is rule-based. It handles the documented draft conventions, not arbitrary prose. Unparsed claims are not verified.</li>
+    <li>Currency conversion is not implemented. Mixed currencies are flagged as errors.</li>
+    <li>Gemini was only checked on the three test clients. There is no benchmark beyond them.</li>
+    <li>Single live runs. Output can vary between runs.</li>
+  </ul>
+</div>
+
+<p class="note" style="margin-top:32px">All data is synthetic. Arbor Growth, Strata AI and the clients VoltGear, PanelVerse and Kestrel Cloud are fictional.</p>
+
+</main>
+</body>
+</html>
